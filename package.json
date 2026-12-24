@@ -1,0 +1,39 @@
+{
+  "name": "nosuchfile",
+  "version": "0.1.0",
+  "description": "Explain and fix Docker \"exec /entrypoint.sh: no such file or directory\" when the file is right there: CRLF, missing shell, exec format error, permissions.",
+  "keywords": [
+    "docker",
+    "dockerfile",
+    "entrypoint",
+    "crlf",
+    "line-endings",
+    "shebang",
+    "alpine",
+    "linter",
+    "windows",
+    "cli"
+  ],
+  "homepage": "https://github.com/usama7365/nosuchfile#readme",
+  "bugs": "https://github.com/usama7365/nosuchfile/issues",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/usama7365/nosuchfile.git"
+  },
+  "license": "MIT",
+  "author": "Usama Aamir",
+  "type": "module",
+  "bin": {
+    "nosuchfile": "bin/nosuchfile.js"
+  },
+  "files": [
+    "bin",
+    "lib"
+  ],
+  "scripts": {
+    "test": "node --test test/nosuchfile.test.js"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

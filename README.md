@@ -1,7 +1,7 @@
 # nosuchfile
 
 [![CI](https://github.com/usama7365/nosuchfile/actions/workflows/ci.yml/badge.svg)](https://github.com/usama7365/nosuchfile/actions/workflows/ci.yml)
-![Python 3.9+](https://img.shields.io/badge/python-3.9%2B-blue)
+[![npm](https://img.shields.io/npm/v/nosuchfile)](https://www.npmjs.com/package/nosuchfile)
 ![No dependencies](https://img.shields.io/badge/dependencies-0-brightgreen)
 [![MIT](https://img.shields.io/badge/license-MIT-lightgrey)](https://github.com/usama7365/nosuchfile/blob/main/LICENSE)
 
@@ -14,7 +14,7 @@ exec /entrypoint.sh: no such file or directory
 nosuchfile tells you why, before you build.
 
 ```console
-$ nosuchfile
+$ npx nosuchfile
 entrypoint.sh: error [crlf]
   the file has Windows (CRLF) line endings
   -> Run with --fix, and add `*.sh text eol=lf` to .gitattributes.
@@ -40,24 +40,20 @@ and not its authors: [anthropics/claude-quickstarts#196](https://github.com/anth
 
 ## Install
 
-```sh
-pipx install nosuchfile
-```
-
-or run it once without installing:
+Nothing to install:
 
 ```sh
-uvx nosuchfile
+npx nosuchfile
 ```
 
-It needs Python 3.9 or newer and has no dependencies.
+It needs Node.js 20 or newer and has no dependencies.
 
 ## Use
 
 ```sh
-nosuchfile                 # scan the current directory and its Dockerfiles
-nosuchfile --fix           # convert CRLF to LF and remove byte order marks
-nosuchfile entrypoint.sh   # check one script
+npx nosuchfile                 # scan the current directory and its Dockerfiles
+npx nosuchfile --fix           # convert CRLF to LF and remove byte order marks
+npx nosuchfile entrypoint.sh   # check one script
 ```
 
 `--json` prints machine-readable output. Exit codes: `0` no errors, `1` errors, `2` could not run.
@@ -97,7 +93,7 @@ repaired one starts.
 ## Development
 
 ```sh
-python -m unittest discover -s tests
+npm test
 ```
 
 Bug reports with a small reproducing file are very welcome.
