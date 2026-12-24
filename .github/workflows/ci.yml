@@ -1,0 +1,47 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+        python: ["3.9", "3.13"]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - run: python -m unittest discover -s tests
+      - run: pip install .
+      - run: nosuchfile --version
+  real-docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Containers fail as described, and start once repaired
+        run: |
+          check() { python3 src/nosuchfile.py "$@"; }
+          fails() { if "$@"; then echo "expected a failure: $*"; exit 1; fi; }
+          mkdir crlf bash
+          printf 'FROM alpine:3.20\nCOPY --chmod=755 start.sh /start.sh\nENTRYPOINT ["/start.sh"]\n' | tee crlf/Dockerfile > bash/Dockerfile
+          printf '#!/bin/sh\r\necho started\r\n' > crlf/start.sh
+          printf '#!/bin/bash\necho started\n' > bash/start.sh
+          for name in crlf bash; do
+            docker build -q -t $name $name
+            fails docker run --rm $name
+            fails check $name
+          done
+          check crlf --fix
+          docker build -q -t crlf crlf
+          docker run --rm crlf | grep started
+          sed -i 's|^COPY|RUN apk add --no-cache bash\nCOPY|' bash/Dockerfile
+          check bash
+          docker build -q -t bash bash
+          docker run --rm bash | grep started
