@@ -13,17 +13,7 @@ exec /entrypoint.sh: no such file or directory
 
 nosuchfile tells you why, before you build.
 
-```console
-$ npx nosuchfile
-entrypoint.sh: error [crlf]
-  the file has Windows (CRLF) line endings
-  -> Run with --fix, and add `*.sh text eol=lf` to .gitattributes.
-entrypoint.sh: error [missing-interpreter]
-  it needs /bin/bash, but Alpine does not include bash (FROM alpine:3.20)
-  -> Install it in the image, or use `#!/bin/sh` if the script allows.
-
-2 errors, 0 warnings
-```
+![Terminal: npx nosuchfile finds CRLF line endings and a missing /bin/bash in entrypoint.sh; after both are fixed, the check passes](https://raw.githubusercontent.com/usama7365/nosuchfile/main/docs/demo.gif)
 
 ## The problem
 
