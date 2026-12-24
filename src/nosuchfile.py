@@ -197,7 +197,7 @@ def check_dockerfile(path: str, context: str) -> List[Finding]:
                     continue
                 with open(local, "rb") as handle:
                     data = handle.read()
-                name = os.path.relpath(local).replace("\\", "/")
+                name = local  # scan() makes it relative to the context
                 elf = read_elf(data)
                 if elf:
                     loader = elf["loader"] or ""

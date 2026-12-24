@@ -6,6 +6,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from unittest import mock
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "src"))
 import nosuchfile as nsf
@@ -91,6 +92,18 @@ class Projects(unittest.TestCase):
     def test_nested_context(self):
         files = {"api/" + k: v for k, v in self.image(b"alpine").items()}
         self.assertEqual(self.codes(self.project(files)), {("api/start.sh", "missing-interpreter")})
+
+    def test_context_on_another_drive(self):
+        """On Windows, relpath() raises when the context and the current directory differ."""
+        real = os.path.relpath
+
+        def strict(path, start=None):
+            if start is None:
+                raise ValueError("path is on mount 'C:', start on mount 'D:'")
+            return real(path, start)
+        root = self.project(self.image(b"alpine"))
+        with mock.patch("os.path.relpath", strict):
+            self.assertEqual(self.codes(root), {("start.sh", "missing-interpreter")})
 
     def test_git_checks(self):
         root = self.project(self.image(b"debian"), git=True)
