@@ -113,7 +113,11 @@ test('git mode and line ending rules', (t) => {
 test('--fix changes line endings and nothing else', (t) => {
   const { root } = project(t, image('debian', BOM + '#!/bin/bash\r\necho "é"\r\n'));
   const run = (...args) => spawnSync(process.execPath, [BIN, root, ...args], { encoding: 'utf8' });
-  assert.equal(run().status, 1);
+  const before = run();
+  assert.equal(before.status, 1);
+  assert.match(before.stdout, /\n2 errors, 0 warnings\n/);
+  writeFileSync(join(root, 'start.sh'), '#!/bin/bash\r\necho "é"\r\n');
+  assert.match(run().stdout, /\n1 error, 0 warnings\n/);
   assert.equal(run('--fix').status, 0);
   assert.equal(readFileSync(join(root, 'start.sh'), 'utf8'), '#!/bin/bash\necho "é"\n');
   assert.equal(spawnSync(process.execPath, [BIN, join(root, 'absent')]).status, 2);

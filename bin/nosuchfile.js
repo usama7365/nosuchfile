@@ -62,7 +62,8 @@ function main() {
     for (const f of found) {
       console.log(`${f.path}: ${f.level} [${f.code}]\n  ${f.message}\n  -> ${f.fix}`);
     }
-    console.log(`\n${errors} errors, ${found.length - errors} warnings`);
+    const say = (count, word) => `${count} ${word}${count === 1 ? '' : 's'}`;
+    console.log(`\n${say(errors, 'error')}, ${say(found.length - errors, 'warning')}`);
   }
   return errors ? 1 : 0;
 }
