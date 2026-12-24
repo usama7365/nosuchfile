@@ -41,13 +41,13 @@ and not its authors: [anthropics/claude-quickstarts#196](https://github.com/anth
 ## Install
 
 ```sh
-pipx install git+https://github.com/usama7365/nosuchfile
+pipx install nosuchfile
 ```
 
 or run it once without installing:
 
 ```sh
-uvx --from git+https://github.com/usama7365/nosuchfile nosuchfile
+uvx nosuchfile
 ```
 
 It needs Python 3.9 or newer and has no dependencies.
