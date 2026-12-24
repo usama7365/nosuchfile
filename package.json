@@ -1,6 +1,6 @@
 {
   "name": "nosuchfile",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Explain and fix Docker \"exec /entrypoint.sh: no such file or directory\" when the file is right there: CRLF, missing shell, exec format error, permissions.",
   "keywords": [
     "docker",

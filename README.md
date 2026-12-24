@@ -54,7 +54,7 @@ npx nosuchfile entrypoint.sh   # check one script
 | --- | --- | --- |
 | `crlf` | no such file or directory | Windows line endings |
 | `missing-interpreter` | no such file or directory | the image has no such shell |
-| `missing-loader` | no such file or directory | a glibc binary on Alpine or `scratch` |
+| `missing-loader` | no such file or directory | a glibc binary on `scratch`, or on Alpine without `gcompat` |
 | `bom` | exec format error | a byte order mark before `#!` |
 | `no-shebang` | exec format error | no `#!` line in an entrypoint |
 | `not-executable` | permission denied | git has the file as mode 644 |

@@ -93,6 +93,11 @@ test('interpreters the base image lacks', (t) => {
 test('loaders the base image lacks', (t) => {
   assert.deepEqual(codes(project(t, image('alpine', elf())).root), ['start.sh missing-loader']);
   assert.deepEqual(codes(project(t, image('scratch', elf(''))).root), []);
+  const run = (line, base = 'alpine:3.21') => codes(project(t, image(base, elf(), line)).root);
+  assert.deepEqual(run('RUN apk add --no-cache gcompat'), []);
+  assert.deepEqual(run('RUN apk add --no-cache libc6-compat=1.2.3-r4'), []);
+  assert.deepEqual(run('RUN apk add --no-cache curl'), ['start.sh missing-loader']);
+  assert.deepEqual(run('RUN apk add gcompat', 'scratch'), ['start.sh missing-loader']);
 });
 
 test('a Dockerfile in a subdirectory', (t) => {

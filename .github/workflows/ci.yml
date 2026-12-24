@@ -52,3 +52,16 @@ jobs:
           check bash
           docker build -q -t bash bash
           docker run --rm bash | grep started
+      - name: A glibc binary needs gcompat on Alpine
+        run: |
+          mkdir glibc
+          printf '#include <stdio.h>\nint main(void) { puts("started"); }\n' > glibc/main.c
+          gcc -o glibc/app glibc/main.c
+          printf 'FROM alpine:3.21\nCOPY app /app\nENTRYPOINT ["/app"]\n' > glibc/Dockerfile
+          docker build -q -t glibc glibc
+          if docker run --rm glibc; then echo "expected a failure"; exit 1; fi
+          if node bin/nosuchfile.js glibc; then echo "expected a finding"; exit 1; fi
+          sed -i 's|^COPY|RUN apk add --no-cache gcompat\nCOPY|' glibc/Dockerfile
+          node bin/nosuchfile.js glibc
+          docker build -q -t glibc glibc
+          docker run --rm glibc | grep started
