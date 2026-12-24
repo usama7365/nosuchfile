@@ -3,7 +3,7 @@
 [![CI](https://github.com/usama7365/nosuchfile/actions/workflows/ci.yml/badge.svg)](https://github.com/usama7365/nosuchfile/actions/workflows/ci.yml)
 ![Python 3.9+](https://img.shields.io/badge/python-3.9%2B-blue)
 ![No dependencies](https://img.shields.io/badge/dependencies-0-brightgreen)
-[![MIT](https://img.shields.io/badge/license-MIT-lightgrey)](LICENSE)
+[![MIT](https://img.shields.io/badge/license-MIT-lightgrey)](https://github.com/usama7365/nosuchfile/blob/main/LICENSE)
 
 **The file is right there. Docker says it is not:**
 
@@ -104,4 +104,4 @@ Bug reports with a small reproducing file are very welcome.
 
 ## License
 
-[MIT](LICENSE)
+[MIT](https://github.com/usama7365/nosuchfile/blob/main/LICENSE)
